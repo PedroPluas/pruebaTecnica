@@ -62,3 +62,28 @@ Se creó:
 Se contrastó la propuesta con la colección Postman para asegurar compatibilidad con la validación esperada.
 
 ---
+
+## Prompt 03 - Borrador del contrato OpenAPI
+**Objetivo**  
+Generar una primera versión de `openapi.yaml` alineada al enunciado, a Postman y a los samples SOAP.
+
+**Prompt**  
+"Genera un openapi.yaml para un microservicio BIAN Payment Initiation / PaymentOrder con los endpoints POST create, GET by id y GET status, usando los campos identificados en el WSDL y los payloads de Postman."
+
+**Resumen de la respuesta**  
+La IA generó un contrato OpenAPI 3.0.3 con:
+- los tres endpoints requeridos
+- schemas reutilizables
+- parámetros de path
+- ejemplos de request y response
+- errores modelados con `application/problem+json`
+
+**Artefacto o decisión derivada**  
+Se creó la versión inicial de:
+- `src/main/resources/openapi/payment-initiation-api.yaml`
+
+**Validación/corrección humana**  
+Se revisó manualmente:
+- que los endpoints coincidieran con el PDF y Postman
+- que el request de creación respetara `externalReference`, `debtorAccount`, `creditorAccount` e `instructedAmount`
+- que el enum de estados solo incluyera valores realmente observados en los samples
