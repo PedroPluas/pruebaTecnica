@@ -115,3 +115,33 @@ Se definieron:
 **Validación/corrección humana**  
 Se revisó manualmente que la estructura mantuviera separación hexagonal real y se adaptó el pom.xml inicial generado 
 por `spring initializr` com el `pom.xml` porporcioando con el prompt para que estuviera alineado con los requisitos del PDF.
+
+---
+
+## Prompt 05 - Archivos base del proyecto
+**Objetivo**  
+Generar los archivos base necesarios para arrancar el microservicio con una configuración mínima y consistente.
+
+**Prompt**  
+"Genera los archivos base del arranque del proyecto: `PaymentInitiationApplication.java`, `application.properties`, `checkstyle/checkstyle.xml` y `.gitignore`."
+
+**Resumen de la respuesta**  
+La IA propuso:
+- clase principal Spring Boot
+- configuración básica de aplicación y Actuator
+- archivo inicial de reglas Checkstyle
+- `.gitignore` adaptado a un proyecto Maven con IntelliJ
+
+**Artefacto o decisión derivada**  
+Se definieron:
+- `src/main/java/com/hiberus/paymentinitiation/PaymentInitiationApplication.java`
+- `src/main/resources/application.properties`
+- `checkstyle/checkstyle.xml`
+- `.gitignore`
+
+**Validación/corrección humana**  
+Se revisó manualmente:
+- que el puerto fuera 8080
+- que Actuator expusiera endpoints útiles para validación local
+- que el `.gitignore` no excluyera accidentalmente archivos necesarios para la prueba
+- si el código generado por OpenAPI debía versionarse o no
