@@ -176,3 +176,27 @@ Se revisó manualmente:
 - que el dominio mantuviera solo los estados confirmados por los samples
 - que no se aplicara una validación IBAN demasiado estricta para no romper compatibilidad con los ejemplos entregados
 - que la entidad principal no dependiera de Spring ni de infraestructura
+
+---
+
+## Prompt 07 - Decisión sobre versionado de código generado
+**Objetivo**  
+Evaluar si era necesario mover el código OpenAPI generado fuera de `target/` para versionarlo en el repositorio.
+
+**Prompt**  
+"¿Realmente afecta que el código generado por OpenAPI quede en `target/`, considerando que el proyecto igual será dockerizado?"
+
+**Resumen de la respuesta**  
+La IA indicó que no es un problema crítico mientras:
+- el build Maven regenere correctamente las fuentes
+- el proyecto compile sin errores
+- el README documente cómo construirlo
+- la dockerización reproduzca el build
+
+También sugirió priorizar la implementación funcional antes que refinar la ubicación del código generado.
+
+**Artefacto o decisión derivada**  
+Se decidió mantener temporalmente la generación OpenAPI en `target/`.
+
+**Validación/corrección humana**  
+Se confirmó que el proyecto ya genera y compila correctamente, por lo que no era necesario ajustar el plugin en esta etapa.

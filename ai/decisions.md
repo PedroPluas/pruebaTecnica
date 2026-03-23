@@ -5,7 +5,8 @@ Migración de un servicio legado SOAP de órdenes de pago hacia un microservicio
 
 ## Decisión 1. Usar el WSDL solo como fuente de análisis
 **Decisión**  
-El archivo `PaymentOrderService.wsdl` y los XML de ejemplo se utilizarán únicamente para comprender operaciones, campos, estados y semántica funcional del servicio legado.
+El archivo `PaymentOrderService.wsdl` y los XML de ejemplo se utilizarán únicamente para comprender operaciones, campos,
+estados y semántica funcional del servicio legado.
 
 **Justificación**  
 El enunciado indica explícitamente que el WSDL se usa solo para análisis y que el entregable final debe ser un servicio REST con OpenAPI 3.0.
@@ -196,7 +197,8 @@ Los estados confirmados por los samples son:
 Son los únicos estados visibles en los XML entregados.
 
 **Impacto**  
-El contrato inicial y los tests se basarán en estos estados. Cualquier estado adicional deberá documentarse como extensión del modelo y no como inferencia directa del legado.
+El contrato inicial y los tests se basarán en estos estados. Cualquier estado adicional deberá documentarse como extensión 
+del modelo y no como inferencia directa del legado.
 
 ---
 
@@ -212,3 +214,19 @@ No se documentará uso ficticio de IA. Cada archivo reflejará una actividad rea
 
 ---
 
+---
+
+## Decisión 15. Mantener la generación OpenAPI en `target/`
+**Decisión**  
+Se mantuvo la configuración de generación OpenAPI dentro de la carpeta estándar `target/` de Maven.
+
+**Justificación**  
+La generación y compilación ya fueron validadas exitosamente con:
+- `mvn clean generate-sources`
+- `mvn clean compile`
+
+Dado que el proyecto también será dockerizado, no es indispensable versionar las fuentes generadas en el repositorio.
+
+**Impacto**  
+Se priorizó avanzar en la implementación funcional del microservicio, evitando retrabajo innecesario en la configuración 
+del plugin mientras el build permanezca reproducible.
