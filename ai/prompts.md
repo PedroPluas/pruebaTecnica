@@ -227,3 +227,72 @@ Se definieron:
 **Validación/corrección humana**  
 Se revisó manualmente que los puertos reflejaran exactamente las capacidades pedidas por la prueba y que no introdujeran 
 dependencias de infraestructura.
+
+---
+
+## Prompt 09 - Excepciones y servicios de caso de uso
+**Objetivo**  
+Implementar las excepciones de dominio y los servicios de caso de uso para iniciar una orden, recuperarla y consultar su estado.
+
+**Prompt**  
+"Genera las clases `PaymentOrderNotFoundException`, `BusinessValidationException`, `InitiatePaymentOrderService`, `RetrievePaymentOrderService` y `RetrievePaymentOrderStatusService` para este microservicio hexagonal."
+
+**Resumen de la respuesta**  
+La IA propuso:
+- una excepción para orden no encontrada
+- una excepción para validaciones de negocio
+- un caso de uso para creación con validación de fecha y generación de `paymentOrderId`
+- un caso de uso para recuperar la orden completa
+- un caso de uso para recuperar solo el estado
+
+**Artefacto o decisión derivada**  
+Se definieron:
+- `domain/exception/PaymentOrderNotFoundException.java`
+- `domain/exception/BusinessValidationException.java`
+- `application/usecase/InitiatePaymentOrderService.java`
+- `application/usecase/RetrievePaymentOrderService.java`
+- `application/usecase/RetrievePaymentOrderStatusService.java`
+
+**Validación/corrección humana**  
+Se revisó manualmente que los servicios dependieran solo de puertos, que la regla de fecha pasada se alineara al contrato y que el uso de `Clock` favoreciera la testabilidad.
+
+---
+
+## Prompt 10 - Corrección de configuración Checkstyle
+**Objetivo**  
+Resolver un fallo de build al ejecutar `mvn clean generate-sources`.
+
+**Prompt**  
+"Al ejecutar Maven falla Checkstyle con el error: `TreeWalker is not allowed as a parent of LineLength`. Explica la causa y corrige el archivo `checkstyle.xml`."
+
+**Resumen de la respuesta**  
+La IA identificó que el módulo `LineLength` estaba mal ubicado dentro de `TreeWalker`, cuando debía declararse directamente bajo `Checker`.
+
+**Artefacto o decisión derivada**  
+Se corrigió:
+- `checkstyle/checkstyle.xml`
+
+**Validación/corrección humana**  
+Se verificó manualmente el log de Maven, se reemplazó la configuración de Checkstyle y se volvió a ejecutar el build.
+
+---
+
+## Prompt 11 - Validación de generación OpenAPI
+**Objetivo**  
+Verificar que el proyecto pudiera generar código desde el contrato OpenAPI dentro del ciclo normal de Maven.
+
+**Prompt**  
+"Indícame cuándo debo ejecutar el proyecto dentro de un enfoque contract-first y qué comando usar para validar la generación del código a partir del `openapi.yaml`."
+
+**Resumen de la respuesta**  
+La IA indicó que primero debía validarse la generación de fuentes y la compilación, usando:
+- `mvn clean generate-sources`
+- `mvn clean compile`
+
+También aclaró que contract-first implica definir primero el contrato OpenAPI y después generar interfaces/modelos antes de implementar controladores.
+
+**Artefacto o decisión derivada**  
+Se ejecutó Maven correctamente y se verificó la generación de código OpenAPI.
+
+**Validación/corrección humana**  
+Se confirmó que los archivos generados aparecieron dentro de `target/`, lo que validó la configuración inicial del plugin.

@@ -214,9 +214,19 @@ No se documentará uso ficticio de IA. Cada archivo reflejará una actividad rea
 
 ---
 
+## Decisión 15. Corregir la configuración inicial de Checkstyle
+**Decisión**  
+Se corrigió la configuración inicial de Checkstyle para permitir que el ciclo Maven alcanzara correctamente la fase de generación de fuentes OpenAPI.
+
+**Justificación**  
+Durante la primera ejecución de `mvn clean generate-sources`, el build falló porque `LineLength` estaba declarado como hijo de `TreeWalker`, lo cual no es válido en Checkstyle.
+
+**Impacto**  
+Se ajustó `checkstyle/checkstyle.xml`, se repitió la ejecución de Maven y se confirmó que el proyecto ya podía generar fuentes y compilar correctamente.
+
 ---
 
-## Decisión 15. Mantener la generación OpenAPI en `target/`
+## Decisión 16. Mantener la generación OpenAPI en `target/`
 **Decisión**  
 Se mantuvo la configuración de generación OpenAPI dentro de la carpeta estándar `target/` de Maven.
 
@@ -230,3 +240,21 @@ Dado que el proyecto también será dockerizado, no es indispensable versionar l
 **Impacto**  
 Se priorizó avanzar en la implementación funcional del microservicio, evitando retrabajo innecesario en la configuración 
 del plugin mientras el build permanezca reproducible.
+
+---
+
+## Decisión 17. Validar el proyecto incrementalmente con Maven
+**Decisión**  
+Se adoptó una validación incremental del proyecto usando Maven a medida que avanzó la implementación.
+
+**Justificación**  
+Fue necesario comprobar en distintos momentos que:
+- el contrato OpenAPI generaba correctamente,
+- el proyecto compilaba desde cero,
+- y la configuración del build seguía siendo reproducible.
+
+**Impacto**  
+Se estableció como práctica:
+- usar `mvn clean generate-sources` cuando cambie el contrato o el generador,
+- usar `mvn clean compile` cuando cambie la implementación Java,
+- reservar `mvn verify` para la validación integral final.
