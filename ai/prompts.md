@@ -144,4 +144,35 @@ Se revisó manualmente:
 - que el puerto fuera 8080
 - que Actuator expusiera endpoints útiles para validación local
 - que el `.gitignore` no excluyera accidentalmente archivos necesarios para la prueba
-- si el código generado por OpenAPI debía versionarse o no
+- si el código generado por OpenAPI debía versionarse o no.
+
+---
+
+## Prompt 06 - Modelo de dominio inicial
+**Objetivo**  
+Definir el modelo de dominio base para la entidad `PaymentOrder` y sus value objects.
+
+**Prompt**  
+"Genera los archivos del dominio para este microservicio: `Account.java`, `InstructedAmount.java`, `PaymentOrderStatus.java` y `PaymentOrder.java`, manteniendo un modelo pequeño, validado y alineado con el contrato REST."
+
+**Resumen de la respuesta**  
+La IA propuso:
+- `Account` como value object con `iban`
+- `InstructedAmount` como value object con `amount` y `currency`
+- `PaymentOrderStatus` como enum
+- `PaymentOrder` como agregado principal con campos de negocio y timestamps
+
+También sugirió un método de fábrica para crear órdenes con estado inicial `ACCEPTED`.
+
+**Artefacto o decisión derivada**  
+Se definieron:
+- `domain/model/Account.java`
+- `domain/model/InstructedAmount.java`
+- `domain/model/PaymentOrderStatus.java`
+- `domain/model/PaymentOrder.java`
+
+**Validación/corrección humana**  
+Se revisó manualmente:
+- que el dominio mantuviera solo los estados confirmados por los samples
+- que no se aplicara una validación IBAN demasiado estricta para no romper compatibilidad con los ejemplos entregados
+- que la entidad principal no dependiera de Spring ni de infraestructura

@@ -198,53 +198,6 @@ Son los únicos estados visibles en los XML entregados.
 **Impacto**  
 El contrato inicial y los tests se basarán en estos estados. Cualquier estado adicional deberá documentarse como extensión del modelo y no como inferencia directa del legado.
 
---# Decisions Log
-
-## Proyecto
-Migración de un servicio legado SOAP de órdenes de pago hacia un microservicio REST alineado a BIAN.
-
-## Decisión 1. Usar el WSDL solo como fuente de análisis
-**Decisión**  
-El archivo `PaymentOrderService.wsdl` y los XML de ejemplo se utilizarán únicamente para comprender operaciones, campos, estados y semántica funcional del servicio legado.
-
-**Justificación**  
-El enunciado indica explícitamente que el WSDL se usa solo para análisis y que el entregable final debe ser un servicio REST con OpenAPI 3.0.
-
-**Impacto**
-- No se expondrá SOAP.
-- No se generarán endpoints SOAP.
-- El contrato final será REST y contract-first.
-
----
-
-## Decisión 2. Adoptar BIAN Service Domain `Payment Initiation` y Behavior Qualifier `PaymentOrder`
-**Decisión**  
-La API se modelará bajo el dominio BIAN `Payment Initiation` y el BQ `PaymentOrder`.
-
-**Justificación**  
-Es el alineamiento pedido por la prueba técnica.
-
-**Impacto**  
-Los endpoints del servicio serán:
-- `POST /payment-initiation/payment-orders`
-- `GET /payment-initiation/payment-orders/{paymentOrderId}`
-- `GET /payment-initiation/payment-orders/{paymentOrderId}/status`
-
----
-
-## Decisión 3. Tomar Postman como referencia del contrato REST objetivo
-**Decisión**  
-La colección Postman se tomará como referencia práctica para el diseño del contrato REST esperado.
-
-**Justificación**  
-La colección ya define la estructura mínima de recursos y payloads REST que deben poder validarse localmente.
-
-**Impacto**  
-Se prioriza compatibilidad con:
-- nombres de endpoints
-- estructura del request de creación
-- path variables esperadas
-
 ---
 
 ## Decisión 14. Registrar evidencia real de uso de IA
