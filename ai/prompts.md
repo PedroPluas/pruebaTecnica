@@ -87,3 +87,31 @@ Se revisó manualmente:
 - que los endpoints coincidieran con el PDF y Postman
 - que el request de creación respetara `externalReference`, `debtorAccount`, `creditorAccount` e `instructedAmount`
 - que el enum de estados solo incluyera valores realmente observados en los samples
+
+---
+
+## Prompt 04 - Configuración Maven y estructura hexagonal
+**Objetivo**  
+Definir el `pom.xml` y la estructura de carpetas del proyecto para iniciar la implementación sin retrabajo.
+
+**Prompt**  
+"Genera un pom.xml para Spring Boot 3 con WebFlux, validation, openapi-generator, JaCoCo, Checkstyle, SpotBugs, JUnit 5, Mockito y AssertJ. Además propón una estructura hexagonal concreta para este microservicio."
+
+**Resumen de la respuesta**  
+La IA propuso un `pom.xml` con plugins de generación OpenAPI y calidad, y una estructura basada en:
+- dominio
+- aplicación
+- puertos
+- adaptadores
+- configuración
+- código generado
+
+**Artefacto o decisión derivada**  
+Se definieron:
+- `pom.xml`
+- estructura base del proyecto
+- nombres iniciales de clases y paquetes
+
+**Validación/corrección humana**  
+Se revisó manualmente que la estructura mantuviera separación hexagonal real y se adaptó el pom.xml inicial generado 
+por `spring initializr` com el `pom.xml` porporcioando con el prompt para que estuviera alineado con los requisitos del PDF.
