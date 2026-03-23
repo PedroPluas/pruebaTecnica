@@ -296,3 +296,30 @@ Se ejecutó Maven correctamente y se verificó la generación de código OpenAPI
 
 **Validación/corrección humana**  
 Se confirmó que los archivos generados aparecieron dentro de `target/`, lo que validó la configuración inicial del plugin.
+
+---
+
+## Prompt 12 - Repositorio en memoria y configuración de beans
+**Objetivo**  
+Implementar una persistencia simple en memoria y configurar el wiring de Spring para los casos de uso del servicio.
+
+**Prompt**  
+"Genera `InMemoryPaymentOrderRepositoryAdapter.java` y `BeanConfiguration.java` para conectar el repositorio en memoria con los casos de uso del microservicio."
+
+**Resumen de la respuesta**  
+La IA propuso:
+- un adaptador de persistencia en memoria basado en `ConcurrentHashMap`
+- una clase de configuración Spring con beans para:
+    - repositorio
+    - `Clock`
+    - caso de uso de creación
+    - caso de uso de consulta completa
+    - caso de uso de consulta de estado
+
+**Artefacto o decisión derivada**  
+Se definieron:
+- `adapter/out/persistence/inmemory/InMemoryPaymentOrderRepositoryAdapter.java`
+- `config/BeanConfiguration.java`
+
+**Validación/corrección humana**  
+Se revisó manualmente que el repositorio implementara el puerto de salida correcto y que la configuración conectara los casos de uso sin acoplar el dominio a Spring.

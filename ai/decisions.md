@@ -258,3 +258,20 @@ Se estableció como práctica:
 - usar `mvn clean generate-sources` cuando cambie el contrato o el generador,
 - usar `mvn clean compile` cuando cambie la implementación Java,
 - reservar `mvn verify` para la validación integral final.
+
+---
+## Decisión 18. Corregir `.gitignore` para no excluir código fuente hexagonal
+**Decisión**  
+Se eliminó la entrada `out/` del archivo `.gitignore`.
+
+**Justificación**  
+Durante la revisión con Git se detectó que la regla `out/` estaba ignorando accidentalmente código fuente válido del 
+proyecto, específicamente clases ubicadas en:
+- `application/port/out`
+- `adapter/out`
+
+Estas carpetas forman parte natural de la arquitectura hexagonal y no deben ser excluidas del repositorio.
+
+**Impacto**  
+Los archivos de puertos y adaptadores de salida comenzaron a ser correctamente versionados por Git, evitando que partes 
+importantes de la implementación quedaran fuera de la entrega final.
