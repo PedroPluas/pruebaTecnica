@@ -323,3 +323,68 @@ Se definieron:
 
 **Validación/corrección humana**  
 Se revisó manualmente que el repositorio implementara el puerto de salida correcto y que la configuración conectara los casos de uso sin acoplar el dominio a Spring.
+
+---
+
+## Prompt 13 - Adaptador REST y cumplimiento del contrato HTTP
+**Objetivo**  
+Implementar la capa de entrada REST para conectar el contrato OpenAPI generado con los casos de uso del microservicio.
+
+**Prompt**  
+"Genera `PaymentOrderMapper.java`, `PaymentOrderController.java` y `GlobalExceptionHandler.java` para este microservicio, conectando las interfaces generadas por OpenAPI con la lógica hexagonal y usando WebFlux en la capa HTTP."
+
+**Resumen de la respuesta**  
+La IA propuso:
+- un mapper para convertir request/response generados a dominio y viceversa
+- un controller reactivo con `Mono<ResponseEntity<...>>`
+- un manejador global de excepciones usando `ProblemDetail`
+
+También se indicó que el nombre exacto de la interfaz generada por OpenAPI podía requerir un ajuste menor según el código generado real.
+
+**Artefacto o decisión derivada**  
+Se definieron:
+- `adapter/in/rest/PaymentOrderMapper.java`
+- `adapter/in/rest/PaymentOrderController.java`
+- `adapter/in/rest/GlobalExceptionHandler.java`
+
+**Validación/corrección humana**  
+Se verificará manualmente el nombre real de la interfaz generada y la firma exacta de los métodos para ajustar el controller al código generado por OpenAPI.
+
+---
+
+## Prompt 14 - Ajuste del mapper al código realmente generado
+**Objetivo**  
+Resolver un error de compilación en el mapper al convertir el estado del dominio hacia los modelos generados por OpenAPI.
+
+**Prompt**  
+"El mapper falla porque `CreatePaymentOrderResponse.StatusEnum` no existe. El código generado muestra que `status` es de tipo `PaymentOrderStatus`. ¿Cómo debo corregirlo?"
+
+**Resumen de la respuesta**  
+La IA explicó que OpenAPI Generator había creado `PaymentOrderStatus` como un schema reutilizable compartido, por lo que los modelos generados no contenían enums internos `StatusEnum`. Se indicó corregir el mapper para usar directamente:
+- `com.hiberus.paymentinitiation.generated.model.PaymentOrderStatus.valueOf(...)`
+
+**Artefacto o decisión derivada**  
+Se corrigió:
+- `adapter/in/rest/PaymentOrderMapper.java`
+
+**Validación/corrección humana**  
+Se revisó manualmente el código generado de `CreatePaymentOrderResponse` y se confirmó que el campo `status` utilizaba el tipo compartido `PaymentOrderStatus`.
+
+---
+
+## Prompt 15 - Conversión de `Instant` a `OffsetDateTime`
+**Objetivo**  
+Resolver un error de tipos temporales al mapear el dominio hacia los modelos generados por OpenAPI.
+
+**Prompt**  
+"El mapper falla porque `createdAt` y `lastUpdatedAt` en el dominio son `Instant`, pero los modelos generados esperan `OffsetDateTime`. ¿Cómo debo resolverlo correctamente?"
+
+**Resumen de la respuesta**  
+La IA explicó que OpenAPI Generator transforma campos `format: date-time` a `OffsetDateTime`, por lo que era necesario convertir explícitamente los valores del dominio. Se propuso resolverlo en el mapper usando `OffsetDateTime.ofInstant(..., ZoneOffset.UTC)`.
+
+**Artefacto o decisión derivada**  
+Se corrigió:
+- `adapter/in/rest/PaymentOrderMapper.java`
+
+**Validación/corrección humana**  
+Se revisó el tipo real de los campos generados por OpenAPI y se ajustó el mapper para mantener `Instant` en el dominio y realizar la conversión únicamente en la capa REST.

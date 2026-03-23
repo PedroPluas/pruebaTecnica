@@ -275,3 +275,50 @@ Estas carpetas forman parte natural de la arquitectura hexagonal y no deben ser 
 **Impacto**  
 Los archivos de puertos y adaptadores de salida comenzaron a ser correctamente versionados por Git, evitando que partes 
 importantes de la implementación quedaran fuera de la entrega final.
+
+---
+
+## Decisión 19. Mantener imports contra paquetes generados y corregir reconocimiento de fuentes generadas
+**Decisión**  
+Se mantuvo el uso de imports hacia los paquetes generados por OpenAPI y no se movió código generado manualmente a `src/main/java`.
+
+**Justificación**  
+Durante la implementación de la capa REST se detectó que las clases generadas por OpenAPI se ubicaban en `target/generated-sources`, por lo que el IDE inicialmente no las resolvía correctamente. Sin embargo, esto no representaba un problema del proyecto ni del build, ya que Maven incorpora esas fuentes generadas al ciclo de compilación.
+
+**Impacto**  
+Se optó por:
+- conservar la generación estándar en `target/generated-sources`
+- recargar el proyecto Maven en IntelliJ
+- marcar las fuentes generadas como `Generated Sources Root` cuando fuera necesario
+
+Con esto se evitó acoplar manualmente el proyecto a archivos generados versionados.
+
+---
+
+## Decisión 20. Ajustar el mapper al enum compartido generado por OpenAPI
+**Decisión**  
+Se corrigió el `PaymentOrderMapper` para usar el tipo `PaymentOrderStatus` generado por OpenAPI en lugar de asumir enums internos tipo `StatusEnum` dentro de cada response model.
+
+**Justificación**  
+Durante la integración de la capa REST se detectó que OpenAPI Generator había creado un schema reutilizable compartido para `PaymentOrderStatus`, por lo que los modelos generados (`CreatePaymentOrderResponse`, `PaymentOrder`, `PaymentOrderStatusResponse`) referenciaban ese tipo común y no enums internos propios.
+
+**Impacto**  
+Se ajustó el mapper para convertir el estado del dominio hacia:
+- `com.hiberus.paymentinitiation.generated.model.PaymentOrderStatus`
+
+Con esto se alineó la implementación con la estructura real del código generado y se evitó acoplar el proyecto a supuestos incorrectos sobre los modelos generados.
+
+---
+
+## Decisión 21. Adaptar timestamps del dominio al tipo temporal generado por OpenAPI
+**Decisión**  
+Ajusté el mapper REST para convertir los timestamps del dominio desde `Instant` hacia `OffsetDateTime`.
+
+**Justificación**  
+Durante la integración con los modelos generados por OpenAPI detecté que los campos definidos como `format: date-time` eran generados como `OffsetDateTime`, mientras que en el dominio estaba usando `Instant` para `createdAt` y `lastUpdatedAt`. Para mantener desacoplado el dominio del contrato HTTP, decidí conservar `Instant` internamente y resolver la conversión en el mapper.
+
+**Impacto**  
+Se incorporó una conversión explícita `Instant -> OffsetDateTime` en la capa REST, manteniendo:
+- el dominio independiente del formato del contrato OpenAPI
+- el contrato HTTP alineado con el código generado
+- una representación consistente de fechas en UTC
