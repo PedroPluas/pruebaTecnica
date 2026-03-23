@@ -200,3 +200,30 @@ Se decidió mantener temporalmente la generación OpenAPI en `target/`.
 
 **Validación/corrección humana**  
 Se confirmó que el proyecto ya genera y compila correctamente, por lo que no era necesario ajustar el plugin en esta etapa.
+
+---
+
+## Prompt 08 - Puertos de aplicación
+**Objetivo**  
+Definir los puertos de entrada y salida de la capa de aplicación para soportar los tres casos de uso principales del servicio.
+
+**Prompt**  
+"Genera los puertos de aplicación para este microservicio hexagonal: `InitiatePaymentOrderUseCase`, `RetrievePaymentOrderUseCase`, `RetrievePaymentOrderStatusUseCase` y `PaymentOrderRepositoryPort`."
+
+**Resumen de la respuesta**  
+La IA propuso:
+- un puerto de entrada para iniciar órdenes usando un command object
+- un puerto de entrada para recuperar la orden completa
+- un puerto de entrada para recuperar solo el estado
+- un puerto de salida para persistencia y búsqueda por identificador
+
+**Artefacto o decisión derivada**  
+Se definieron:
+- `application/port/in/InitiatePaymentOrderUseCase.java`
+- `application/port/in/RetrievePaymentOrderUseCase.java`
+- `application/port/in/RetrievePaymentOrderStatusUseCase.java`
+- `application/port/out/PaymentOrderRepositoryPort.java`
+
+**Validación/corrección humana**  
+Se revisó manualmente que los puertos reflejaran exactamente las capacidades pedidas por la prueba y que no introdujeran 
+dependencias de infraestructura.
