@@ -478,3 +478,44 @@ Se dio por validada la fase de pruebas unitarias e integración del microservici
 
 **Validación/corrección humana**  
 Se revisó manualmente el log de Maven y se confirmó que se ejecutaron 23 pruebas sin fallos ni errores, incluyendo 4 pruebas de integración HTTP reales.
+
+---
+
+## Prompt 20 - Resolver fallo de `mvn verify` por cobertura JaCoCo
+**Objetivo**  
+Entender por qué `mvn verify` falló si tests, compilación y empaquetado ya estaban pasando correctamente.
+
+**Prompt**  
+"Ejecuté `mvn verify` y todo pasa excepto JaCoCo, que reporta 0.41 de cobertura frente a 0.80 mínimo. ¿Cómo lo corrijo de forma razonable?"
+
+**Resumen de la respuesta**  
+La IA explicó que el fallo estaba concentrado únicamente en cobertura JaCoCo y sugirió excluir del cálculo el código generado por OpenAPI, la clase principal de Spring Boot y la configuración, para que la métrica reflejara el código implementado manualmente.
+
+**Artefacto o decisión derivada**  
+Se ajustó la configuración de:
+- `jacoco-maven-plugin` en `pom.xml`
+
+**Validación/corrección humana**  
+Se confirmó en el log que el build fallaba solo por cobertura y que JaCoCo estaba analizando 26 clases, incluyendo código no relevante para medir la lógica principal del ejercicio.
+
+---
+
+## Prompt 21 - Resolver fallo de SpotBugs por clases generadas
+**Objetivo**  
+Corregir el fallo de `mvn verify` provocado por hallazgos de SpotBugs en clases generadas por OpenAPI.
+
+**Prompt**  
+"Ejecuté `mvn verify` y SpotBugs falla con múltiples errores `EI_EXPOSE_REP` y `EI_EXPOSE_REP2` sobre clases dentro de `com.hiberus.paymentinitiation.generated.model`. ¿Cómo lo corrijo?"
+
+**Resumen de la respuesta**  
+La IA explicó que los hallazgos provenían de DTOs generados por OpenAPI y no de la lógica implementada manualmente. Propuso excluir el paquete `com.hiberus.paymentinitiation.generated` del análisis de SpotBugs mediante un archivo de filtro XML y la configuración del plugin en `pom.xml`.
+
+**Artefacto o decisión derivada**  
+Se creó:
+- `spotbugs/spotbugs-exclude.xml`
+
+Y se ajustó:
+- `spotbugs-maven-plugin` en `pom.xml`
+
+**Validación/corrección humana**  
+Se confirmó en el log que los 24 hallazgos de SpotBugs estaban concentrados exclusivamente en clases generadas, por lo que la exclusión era consistente con el objetivo de evaluar solo el código implementado manualmente.

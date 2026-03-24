@@ -194,6 +194,13 @@
 						<goals>
 							<goal>report</goal>
 						</goals>
+						<configuration>
+							<excludes>
+								<exclude>com/hiberus/paymentinitiation/generated/**</exclude>
+								<exclude>com/hiberus/paymentinitiation/PaymentInitiationServiceApplication.class</exclude>
+								<exclude>com/hiberus/paymentinitiation/config/**</exclude>
+							</excludes>
+						</configuration>
 					</execution>
 
 					<execution>
@@ -203,6 +210,11 @@
 							<goal>check</goal>
 						</goals>
 						<configuration>
+							<excludes>
+								<exclude>com/hiberus/paymentinitiation/generated/**</exclude>
+								<exclude>com/hiberus/paymentinitiation/PaymentInitiationServiceApplication.class</exclude>
+								<exclude>com/hiberus/paymentinitiation/config/**</exclude>
+							</excludes>
 							<rules>
 								<rule>
 									<element>BUNDLE</element>
@@ -253,6 +265,12 @@
 				<groupId>com.github.spotbugs</groupId>
 				<artifactId>spotbugs-maven-plugin</artifactId>
 				<version>${spotbugs.plugin.version}</version>
+				<configuration>
+					<effort>Max</effort>
+					<threshold>Low</threshold>
+					<failOnError>true</failOnError>
+					<excludeFilterFile>${project.basedir}/spotbugs/spotbugs-exclude.xml</excludeFilterFile>
+				</configuration>
 				<executions>
 					<execution>
 						<id>spotbugs-check</id>
@@ -260,11 +278,6 @@
 						<goals>
 							<goal>check</goal>
 						</goals>
-						<configuration>
-							<effort>Max</effort>
-							<threshold>Low</threshold>
-							<failOnError>true</failOnError>
-						</configuration>
 					</execution>
 				</executions>
 			</plugin>

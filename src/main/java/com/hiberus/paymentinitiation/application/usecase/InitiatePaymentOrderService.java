@@ -7,6 +7,7 @@ import com.hiberus.paymentinitiation.domain.model.PaymentOrder;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -56,6 +57,6 @@ public class InitiatePaymentOrderService implements InitiatePaymentOrderUseCase 
     }
 
     private String generatePaymentOrderId() {
-        return "PO-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+        return "PO-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase(Locale.ROOT);
     }
 }

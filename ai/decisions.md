@@ -444,3 +444,44 @@ Se validó exitosamente mediante `mvn test`:
 - respuesta `422` para fechas pasadas
 
 El resultado fue un build exitoso con 23 pruebas ejecutadas y sin fallos.
+
+---
+
+## Decisión 29. Ajustar la cobertura JaCoCo para excluir código generado
+**Decisión**  
+Ajusté la configuración de JaCoCo para excluir del cálculo de cobertura el código generado por OpenAPI y ciertas clases de arranque/configuración.
+
+**Justificación**  
+Al ejecutar `mvn verify`, el build falló únicamente por cobertura, con una razón de instrucciones cubiertas de 0.41 frente al mínimo requerido de 0.80. El análisis incluía 26 clases, entre ellas código generado y clases de bootstrap que no representan lógica de negocio relevante para la prueba.
+
+**Impacto**  
+Se decidió enfocar la métrica de cobertura sobre el código implementado manualmente, excluyendo:
+- `com.hiberus.paymentinitiation.generated/**`
+- clase principal de Spring Boot
+- clases de configuración
+
+Con ello la cobertura refleja de forma más justa la calidad del código desarrollado en la prueba.
+
+---
+
+## Decisión 30. Excluir código generado de SpotBugs
+**Decisión**  
+Excluí del análisis de SpotBugs el paquete `com.hiberus.paymentinitiation.generated`.
+
+**Justificación**  
+Al ejecutar `mvn verify`, SpotBugs falló con 24 hallazgos, todos ubicados en clases generadas por OpenAPI (`generated.model.*`). Dado que este código no fue implementado manualmente y no debe modificarse a mano, decidí excluirlo del análisis estático.
+
+**Impacto**  
+El análisis de SpotBugs quedó enfocado en el código desarrollado manualmente, evitando falsos positivos sobre clases generadas y alineando la validación de calidad con el alcance real de la prueba técnica.
+
+---
+
+## Decisión 31. Ajustar correctamente la configuración de SpotBugs a nivel de plugin
+**Decisión**  
+Reorganicé la configuración de `spotbugs-maven-plugin` dejando el bloque `<configuration>` a nivel del plugin, fuera de `<executions>`, y cambié la ruta del archivo de exclusión con `${project.basedir}/spotbugs/spotbugs-exclude.xml`.
+
+**Justificación**  
+Durante la validación de `mvn verify` detecté que no solo importaba la ruta del archivo de exclusión, sino también la forma en que la configuración era aplicada por el plugin. Al ubicar `<configuration>` directamente en el plugin, la exclusión se aplicó correctamente al goal `check` ejecutado en la fase `verify`.
+
+**Impacto**  
+Con este ajuste, SpotBugs dejó de reportar hallazgos sobre clases generadas por OpenAPI y `mvn verify` culminó exitosamente.
