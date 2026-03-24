@@ -7,13 +7,20 @@ import com.hiberus.paymentinitiation.generated.api.PaymentOrdersApi;
 import com.hiberus.paymentinitiation.generated.model.CreatePaymentOrderRequest;
 import com.hiberus.paymentinitiation.generated.model.CreatePaymentOrderResponse;
 import com.hiberus.paymentinitiation.generated.model.PaymentOrderStatusResponse;
+import com.hiberus.paymentinitiation.generated.model.PaymentOrder;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Component;
+//import org.springframework.stereotype.Component;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
-@Component
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/payment-initiation")
 public class PaymentOrderController implements PaymentOrdersApi {
 
     private final InitiatePaymentOrderUseCase initiatePaymentOrderUseCase;
@@ -34,6 +41,7 @@ public class PaymentOrderController implements PaymentOrdersApi {
     }
 
     @Override
+    @PostMapping("/payment-orders")
     public Mono<ResponseEntity<CreatePaymentOrderResponse>> initiatePaymentOrder(
             final Mono<CreatePaymentOrderRequest> createPaymentOrderRequest,
             final ServerWebExchange exchange
@@ -46,7 +54,8 @@ public class PaymentOrderController implements PaymentOrdersApi {
     }
 
     @Override
-    public Mono<ResponseEntity<com.hiberus.paymentinitiation.generated.model.PaymentOrder>> retrievePaymentOrder(
+    @GetMapping("/payment-orders/{paymentOrderId}")
+    public Mono<ResponseEntity<PaymentOrder>> retrievePaymentOrder(
             final String paymentOrderId,
             final ServerWebExchange exchange
     ) {
@@ -56,6 +65,7 @@ public class PaymentOrderController implements PaymentOrdersApi {
     }
 
     @Override
+    @GetMapping("/payment-orders/{paymentOrderId}/status")
     public Mono<ResponseEntity<PaymentOrderStatusResponse>> retrievePaymentOrderStatus(
             final String paymentOrderId,
             final ServerWebExchange exchange

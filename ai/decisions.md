@@ -322,3 +322,20 @@ Se incorporó una conversión explícita `Instant -> OffsetDateTime` en la capa 
 - el dominio independiente del formato del contrato OpenAPI
 - el contrato HTTP alineado con el código generado
 - una representación consistente de fechas en UTC
+
+---
+
+## Decisión 22. Exponer explícitamente las rutas REST en el controller
+**Decisión**  
+Decidí declarar explícitamente las rutas REST en el `PaymentOrderController` mediante `@RequestMapping`, `@PostMapping` y `@GetMapping`, aun implementando la interfaz generada por OpenAPI.
+
+**Justificación**  
+Durante la validación manual detecté que, aunque el contrato OpenAPI estaba correctamente generado y el controller implementaba la interfaz correspondiente, las rutas no estaban siendo expuestas correctamente en runtime y el servicio respondía `404 Not Found`. Para asegurar un comportamiento claro y verificable, opté por hacer explícitos los mappings HTTP en el controller.
+
+**Impacto**  
+Se mantuvo el enfoque contract-first porque:
+- el contrato OpenAPI siguió siendo la fuente de verdad
+- el controller continuó implementando la interfaz generada
+- las rutas declaradas manualmente respetaron exactamente los paths definidos en el contrato
+
+Esto permitió que la aplicación registrara correctamente los endpoints y que las pruebas funcionales avanzaran sin ambigüedad.

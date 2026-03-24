@@ -8,6 +8,7 @@ import com.hiberus.paymentinitiation.domain.model.PaymentOrder;
 import com.hiberus.paymentinitiation.generated.model.CreatePaymentOrderRequest;
 import com.hiberus.paymentinitiation.generated.model.CreatePaymentOrderResponse;
 import com.hiberus.paymentinitiation.generated.model.PaymentOrderStatusResponse;
+import com.hiberus.paymentinitiation.generated.model.PaymentOrderStatus;
 import java.math.BigDecimal;
 import org.springframework.stereotype.Component;
 
@@ -37,7 +38,7 @@ public class PaymentOrderMapper {
         response.setPaymentOrderId(paymentOrder.getPaymentOrderId());
         response.setStatus(
 //                CreatePaymentOrderResponse.StatusEnum.valueOf(paymentOrder.getStatus().name())
-                com.hiberus.paymentinitiation.generated.model.PaymentOrderStatus.valueOf(paymentOrder.getStatus().name())
+                PaymentOrderStatus.valueOf(paymentOrder.getStatus().name())
         );
         return response;
     }
@@ -54,8 +55,7 @@ public class PaymentOrderMapper {
         response.setRemittanceInformation(paymentOrder.getRemittanceInformation());
         response.setRequestedExecutionDate(paymentOrder.getRequestedExecutionDate());
         response.setStatus(
-                com.hiberus.paymentinitiation.generated.model.PaymentOrderStatus.
-                        valueOf(paymentOrder.getStatus().name())
+                PaymentOrderStatus.valueOf(paymentOrder.getStatus().name())
         );
         response.setCreatedAt(toOffsetDateTime(paymentOrder.getCreatedAt()));
         response.setLastUpdatedAt(toOffsetDateTime(paymentOrder.getLastUpdatedAt()));
@@ -67,7 +67,7 @@ public class PaymentOrderMapper {
         final PaymentOrderStatusResponse response = new PaymentOrderStatusResponse();
         response.setPaymentOrderId(statusView.paymentOrderId());
         response.setStatus(
-                com.hiberus.paymentinitiation.generated.model.PaymentOrderStatus.valueOf(statusView.status().name())
+                PaymentOrderStatus.valueOf(statusView.status().name())
 //                PaymentOrderStatusResponse.StatusEnum.valueOf(statusView.status().name())
         );
         response.setLastUpdatedAt(toOffsetDateTime(statusView.lastUpdatedAt()));
