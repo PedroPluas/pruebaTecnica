@@ -433,3 +433,48 @@ Se dio por validada la primera fase de pruebas del proyecto.
 
 **Validación/corrección humana**  
 Se revisó manualmente el log de Maven y se confirmó que se ejecutaron 19 pruebas sin fallos ni errores.
+
+---
+
+## Prompt 18 - Pruebas de integración REST con WebTestClient
+**Objetivo**  
+Cubrir con pruebas de integración los endpoints principales del microservicio usando `WebTestClient`.
+
+**Prompt**  
+"Genera una prueba de integración `PaymentOrderControllerIntegrationTest` con `WebTestClient` que cubra creación, consulta por id, consulta de estado y validación de fecha pasada."
+
+**Resumen de la respuesta**  
+La IA propuso una prueba de integración con `@SpringBootTest` y `@AutoConfigureWebTestClient` para validar:
+- `POST /payment-initiation/payment-orders` con `201`
+- `GET /payment-initiation/payment-orders/{id}` con `200`
+- `GET /payment-initiation/payment-orders/{id}/status` con `200`
+- `POST` con fecha inválida y respuesta `422`
+
+**Artefacto o decisión derivada**  
+Se creó:
+- `src/test/java/com/hiberus/paymentinitiation/integration/rest/PaymentOrderControllerIntegrationTest.java`
+
+**Validación/corrección humana**  
+Se ejecutará `mvn test` para confirmar que la integración HTTP funciona correctamente con el contrato, controller, mapper, casos de uso y persistencia en memoria.
+
+---
+
+## Prompt 19 - Validación final de pruebas unitarias e integración
+**Objetivo**  
+Interpretar el resultado de `mvn test` después de incorporar las pruebas de integración REST con `WebTestClient`.
+
+**Prompt**  
+"Ejecuté `mvn test` después de agregar los tests de integración. Ayúdame a interpretar si ya quedó bien validada esta fase de pruebas."
+
+**Resumen de la respuesta**  
+La IA indicó que el resultado era muy positivo porque:
+- las pruebas de integración REST pasaron correctamente
+- el test de contexto de Spring Boot también pasó
+- los unit tests de dominio y casos de uso continuaron estables
+- el build Maven siguió integrando correctamente generación OpenAPI, compilación y ejecución de pruebas
+
+**Artefacto o decisión derivada**  
+Se dio por validada la fase de pruebas unitarias e integración del microservicio.
+
+**Validación/corrección humana**  
+Se revisó manualmente el log de Maven y se confirmó que se ejecutaron 23 pruebas sin fallos ni errores, incluyendo 4 pruebas de integración HTTP reales.

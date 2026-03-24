@@ -390,3 +390,57 @@ Se validó exitosamente:
 - contexto de arranque de Spring Boot
 
 El resultado fue un `mvn test` exitoso con 19 pruebas ejecutadas y sin fallos.
+
+---
+
+## Decisión 26. Incorporar pruebas de integración HTTP con WebTestClient
+**Decisión**  
+Añadí pruebas de integración REST con `WebTestClient` para validar el comportamiento del microservicio a través de sus endpoints reales.
+
+**Justificación**  
+Después de validar dominio y casos de uso con pruebas unitarias, era necesario comprobar la integración entre:
+- controller
+- mapper
+- casos de uso
+- persistencia en memoria
+- manejo de errores HTTP
+
+**Impacto**  
+Se cubrieron los escenarios principales del flujo `PaymentOrder` mediante llamadas HTTP reales contra el contexto Spring Boot de pruebas.
+
+---
+
+## Decisión 27. Extraer el identificador creado desde el modelo HTTP en pruebas de integración
+**Decisión**  
+Ajusté las pruebas de integración para obtener `paymentOrderId` deserializando la respuesta HTTP hacia `CreatePaymentOrderResponse`, en lugar de intentar capturarlo directamente desde `jsonPath(...).value(...)`.
+
+**Justificación**  
+Durante la implementación de las pruebas con `WebTestClient` detecté que la API disponible de `jsonPath(...).value(...)` en la versión usada no devolvía directamente el valor como `String`. opté por reutilizar el modelo OpenAPI de respuesta.
+
+**Impacto**  
+Las pruebas de integración quedaron más estables y tipadas, usando:
+- `expectBody(CreatePaymentOrderResponse.class)`
+- `returnResult().getResponseBody()`
+
+---
+
+## Decisión 28. Validar la capa REST con pruebas de integración reales
+**Decisión**  
+Ejecuté pruebas de integración REST con `WebTestClient` para validar el flujo funcional del microservicio a través de sus endpoints reales.
+
+**Justificación**  
+Después de completar las pruebas unitarias del dominio y los casos de uso, era necesario comprobar que la capa HTTP también funcionara correctamente integrada con:
+- controller
+- mapper
+- casos de uso
+- persistencia en memoria
+- manejo de errores
+
+**Impacto**  
+Se validó exitosamente mediante `mvn test`:
+- `POST /payment-initiation/payment-orders`
+- `GET /payment-initiation/payment-orders/{paymentOrderId}`
+- `GET /payment-initiation/payment-orders/{paymentOrderId}/status`
+- respuesta `422` para fechas pasadas
+
+El resultado fue un build exitoso con 23 pruebas ejecutadas y sin fallos.
