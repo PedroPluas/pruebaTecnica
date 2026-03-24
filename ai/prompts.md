@@ -388,3 +388,48 @@ Se corrigió:
 
 **Validación/corrección humana**  
 Se revisó el tipo real de los campos generados por OpenAPI y se ajustó el mapper para mantener `Instant` en el dominio y realizar la conversión únicamente en la capa REST.
+
+---
+## Prompt 16 - Generación de tests unitarios de dominio y casos de uso
+**Objetivo**  
+Cubrir con pruebas unitarias el dominio y los casos de uso principales del microservicio.
+
+**Prompt**  
+"Genera tests unitarios para `Account`, `InstructedAmount`, `PaymentOrder`, `InitiatePaymentOrderService`, `RetrievePaymentOrderService` y `RetrievePaymentOrderStatusService` usando JUnit 5, Mockito y AssertJ."
+
+**Resumen de la respuesta**  
+La IA propuso tests unitarios para:
+- validaciones de `Account`
+- validaciones de `InstructedAmount`
+- creación y transición de estado en `PaymentOrder`
+- creación válida e inválida en `InitiatePaymentOrderService`
+- recuperación por id
+- recuperación de estado
+- excepciones por recurso inexistente
+
+**Artefacto o decisión derivada**  
+Se crearon pruebas unitarias para el dominio y la capa de casos de uso.
+
+**Validación/corrección humana**  
+Se revisará que los tests reflejen exactamente las reglas implementadas en el proyecto y que sus expected values coincidan con la lógica real.
+
+---
+
+## Prompt 17 - Validación del bloque inicial de pruebas
+**Objetivo**  
+Interpretar el resultado de `mvn test` después de incorporar los primeros tests unitarios del proyecto.
+
+**Prompt**  
+"Ejecuté `mvn test` y este fue el resultado. Ayúdame a interpretar si ya quedó bien validada esta fase inicial de pruebas."
+
+**Resumen de la respuesta**  
+La IA indicó que el resultado era positivo porque:
+- las pruebas unitarias del dominio y de los casos de uso pasaron correctamente
+- el test de contexto de Spring Boot también se ejecutó sin errores
+- el proyecto seguía integrando bien generación OpenAPI, compilación y ejecución de tests dentro del ciclo Maven
+
+**Artefacto o decisión derivada**  
+Se dio por validada la primera fase de pruebas del proyecto.
+
+**Validación/corrección humana**  
+Se revisó manualmente el log de Maven y se confirmó que se ejecutaron 19 pruebas sin fallos ni errores.

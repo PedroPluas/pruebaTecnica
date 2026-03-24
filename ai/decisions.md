@@ -342,7 +342,7 @@ Esto permitió que la aplicación registrara correctamente los endpoints y que l
 
 ---
 
-## Decisión 24. Validar el flujo funcional completo de PaymentOrder
+## Decisión 23. Validar el flujo funcional completo de PaymentOrder
 **Decisión**  
 Validé manualmente el flujo completo del recurso `PaymentOrder` usando Postman.
 
@@ -356,3 +356,37 @@ Se confirmó correctamente el comportamiento de:
 - `GET /payment-initiation/payment-orders/{paymentOrderId}/status` con respuesta `200 OK`
 
 Esto validó que la implementación ya soporta el flujo funcional mínimo exigido por la prueba.
+
+---
+
+## Decisión 24. Priorizar pruebas unitarias del dominio y casos de uso
+**Decisión**  
+Comencé la fase de pruebas por el dominio y los casos de uso antes de entrar a pruebas de integración.
+
+**Justificación**  
+Estas capas concentran la lógica principal del microservicio y permiten validar rápidamente reglas de negocio, excepciones y comportamiento base sin depender aún del entorno HTTP.
+
+**Impacto**  
+Se cubrieron primero:
+- value objects
+- entidad principal `PaymentOrder`
+- casos de uso de creación, recuperación completa y recuperación de estado
+
+Esto sienta una base sólida para luego avanzar a pruebas de integración con WebFlux.
+
+---
+
+## Decisión 25. Validar primero el bloque base de pruebas unitarias
+**Decisión**  
+Ejecuté primero un conjunto base de pruebas unitarias sobre dominio y casos de uso antes de pasar a pruebas de integración.
+
+**Justificación**  
+Necesitaba confirmar que la lógica principal del microservicio estuviera estable antes de seguir ampliando cobertura hacia la capa HTTP. Esto también permitía verificar rápidamente que el build Maven seguía sano tras incorporar tests.
+
+**Impacto**  
+Se validó exitosamente:
+- dominio (`Account`, `InstructedAmount`, `PaymentOrder`)
+- casos de uso (`InitiatePaymentOrderService`, `RetrievePaymentOrderService`, `RetrievePaymentOrderStatusService`)
+- contexto de arranque de Spring Boot
+
+El resultado fue un `mvn test` exitoso con 19 pruebas ejecutadas y sin fallos.
