@@ -485,3 +485,21 @@ Durante la validación de `mvn verify` detecté que no solo importaba la ruta de
 
 **Impacto**  
 Con este ajuste, SpotBugs dejó de reportar hallazgos sobre clases generadas por OpenAPI y `mvn verify` culminó exitosamente.
+
+---
+
+## Decisión 32. Dockerizar la aplicación con build multi-stage
+**Decisión**  
+Empaqueté el microservicio usando un `Dockerfile` multi-stage y un `docker-compose.yml` sencillo para ejecución local.
+
+**Justificación**  
+La prueba pide que la solución pueda ejecutarse de forma reproducible en contenedor. Un build multi-stage permite:
+- compilar con Maven en una imagen de build
+- ejecutar con una imagen runtime más ligera
+- mantener el contenedor final simple.
+
+**Impacto**  
+La aplicación quedó preparada para levantarse con:
+- `docker compose up --build`
+
+y exponer el servicio en el puerto `8080`.
