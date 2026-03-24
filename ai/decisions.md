@@ -339,3 +339,20 @@ Se mantuvo el enfoque contract-first porque:
 - las rutas declaradas manualmente respetaron exactamente los paths definidos en el contrato
 
 Esto permitió que la aplicación registrara correctamente los endpoints y que las pruebas funcionales avanzaran sin ambigüedad.
+
+---
+
+## Decisión 24. Validar el flujo funcional completo de PaymentOrder
+**Decisión**  
+Validé manualmente el flujo completo del recurso `PaymentOrder` usando Postman.
+
+**Justificación**  
+Después de integrar contrato OpenAPI, controller, mapper, casos de uso y persistencia en memoria, era necesario comprobar que los tres endpoints principales funcionaran de extremo a extremo.
+
+**Impacto**  
+Se confirmó correctamente el comportamiento de:
+- `POST /payment-initiation/payment-orders` con respuesta `201 Created`
+- `GET /payment-initiation/payment-orders/{paymentOrderId}` con respuesta `200 OK`
+- `GET /payment-initiation/payment-orders/{paymentOrderId}/status` con respuesta `200 OK`
+
+Esto validó que la implementación ya soporta el flujo funcional mínimo exigido por la prueba.
